@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Output data
+*.csv
+
+# Claude Code dev artifacts (not part of the shipped project)
+.claude/
+RESUME.md
+CLAUDE.md

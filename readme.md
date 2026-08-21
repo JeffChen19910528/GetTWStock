@@ -11,26 +11,47 @@
 
 ---
 
+## 📂 專案結構
+程式邏輯拆分成多個低耦合模組，各自負責單一職責，方便測試與維護：
+
+```
+stock.py                    # 進入點，呼叫 tw_stock.report.run()
+tw_stock/
+├── config.py                # 所有可調整的參數與評分權重
+├── ticker_source.py          # 從證交所抓取並解析股票清單
+├── news_scorer.py            # 新聞關鍵字情緒評分（純函式）
+├── fundamentals.py           # 財務指標評分（純函式）
+├── stock_analyzer.py         # 整合單一股票的資料抓取與評分
+└── report.py                 # 掃描全部股票、產出 CSV 與摘要
+tests/                       # pytest 單元測試（純邏輯，無須連網）
+```
+
 ## 🛠 安裝說明
 在執行程式前，請確保你的電腦已安裝 **Python 3.8+** 以及必要的函式庫：
 
 ```bash
-pip install yfinance pandas requests lxml
+pip install -r requirements.txt
 ```
 
 🚀 使用方法
-1. 將 stock.py 放在你的專案資料夾中。
+1. 開啟終端機 (Terminal) 或命令提示字元 (CMD)，切換到專案資料夾。
 
-2. 開啟終端機 (Terminal) 或命令提示字元 (CMD)。
-
-3. 執行程式：
+2. 執行程式：
 
 ```Bash
 python stock.py
 ```
-4. 等待約 5-8 分鐘（程式會逐一分析 150 檔股票並加入延遲以防止 API 封鎖）。
+3. 等待約 5-8 分鐘（程式會逐一分析 150 檔股票並加入延遲以防止 API 封鎖）。
 
-5. 執行完成後，查看產出的 taiwan_auto_analysis.csv 檔案。
+4. 執行完成後，查看產出的 taiwan_auto_analysis.csv 檔案。
+
+## ✅ 執行測試
+評分邏輯（新聞情緒、財務指標、清單解析）皆有對應的 pytest 單元測試，且不需要連網即可執行：
+
+```bash
+pip install pytest
+pytest
+```
 
 ## 📊 評分邏輯 (Scoring System)
 本程式採用「專家評分模型」，總分為 100 分基準 + 新聞情緒加成：
