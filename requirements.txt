@@ -1,3 +1,9 @@
-yfinance
-pandas
-requests
+# Direct dependencies. Lower bounds exclude known-vulnerable / incompatible versions.
+# Keep this file ASCII: pip reads it with the system code page (cp950) on Windows.
+# Fully pinned set: requirements.lock
+yfinance>=1.8.0,<2
+pandas>=2.2,<4
+requests>=2.33.0,<3
+# Security floors for transitive dependencies
+urllib3>=2.8.0
+certifi>=2026.10.18
